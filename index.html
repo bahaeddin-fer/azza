@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>important question — azza</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #ffffff;
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #1a0000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(230,57,70,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(230,57,70,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #screen {
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background: #fff5f5;
+    border: 1.5px solid #e63946;
+    border-radius: 6px;
+    padding: 48px 42px 40px;
+    box-shadow: 0 0 0 1px #ffd0d4, 0 24px 60px rgba(200,0,0,0.08), 6px 6px 0 #ffd0d4;
+  }
+
+  .from {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: #c0606a;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .from span { color: #e63946; font-weight: 700; }
+
+  #question {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.2rem;
+    color: #e63946;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    min-height: 2.8em;
+    text-shadow: 0 2px 20px rgba(230,57,70,0.15);
+    transition: all 0.3s ease;
+  }
+
+  #subtext {
+    font-size: 0.75rem;
+    color: #c0606a;
+    font-style: italic;
+    margin-bottom: 36px;
+    min-height: 1.2em;
+    transition: color 0.3s;
+  }
+  #subtext.spicy { color: #e63946; font-weight: 700; }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: #ffd0d4;
+    margin: 0 auto 32px;
+  }
+
+  /* BUTTONS */
+  #btn-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 60px;
+  }
+
+  #btn-yes {
+    background: #e63946;
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: font-size 0.4s cubic-bezier(0.34,1.56,0.64,1), padding 0.4s cubic-bezier(0.34,1.56,0.64,1), background 0.2s;
+    font-size: 1rem;
+    padding: 12px 28px;
+    line-height: 1;
+  }
+  #btn-yes:hover { background: #c0303b; }
+
+  #btn-no {
+    background: transparent;
+    color: #c0606a;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 400;
+    border: 1.5px solid #ffd0d4;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 12px 22px;
+    transition: all 0.3s ease;
+  }
+  #btn-no:hover { border-color: #c0606a; }
+  #btn-no.cracking { 
+    color: #e0c0c0; 
+    border-color: #ffeaea;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+  #btn-no.broken {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+    transition: all 0.5s ease;
+  }
+
+  #attempts-bar {
+    margin-top: 24px;
+    font-size: 0.68rem;
+    color: #c0606a;
+    letter-spacing: 0.08em;
+    min-height: 1.2em;
+    transition: color 0.4s;
+    font-style: italic;
+  }
+  #attempts-bar.loud { color: #e63946; }
+
+  /* YES SCREEN */
+  #yes-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.7s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .yes-card {
+    background: #fff5f5;
+    border: 1.5px solid #e63946;
+    border-radius: 6px;
+    padding: 44px 40px 38px;
+    box-shadow: 0 0 0 1px #ffd0d4, 0 24px 60px rgba(200,0,0,0.08), 6px 6px 0 #ffd0d4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+
+  #yes-screen h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.9rem;
+    color: #e63946;
+    text-shadow: 0 2px 16px rgba(230,57,70,0.2);
+  }
+
+  #yes-screen .note {
+    font-size: 0.75rem;
+    color: #c0606a;
+    font-style: italic;
+  }
+  #yes-screen .note span { color: #e63946; font-weight: 700; }
+
+  /* NHEBEK COUNTER */
+  .counter-box {
+    width: 100%;
+    border-top: 1px solid #ffd0d4;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .counter-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: #c0606a;
+    text-transform: uppercase;
+  }
+  .counter-label span { color: #e63946; }
+
+  #nhebek-count {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.4rem;
+    color: #e63946;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    word-break: break-all;
+    text-shadow: 0 0 20px rgba(230,57,70,0.2);
+  }
+
+  .counter-sub {
+    font-size: 0.65rem;
+    color: #e0a0a8;
+    font-style: italic;
+  }
+
+  /* tenor gif container */
+  .gif-wrap {
+    max-width: 200px;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #ffd0d4;
+    box-shadow: 0 0 30px rgba(230,57,70,0.15);
+  }
+</style>
+</head>
+<body>
+<div id="screen">
+
+  <div id="q-screen">
+    <div class="card">
+      <p class="from">from: baha &nbsp;→&nbsp; to: <span>azza</span></p>
+      <div id="question">do you love me?</div>
+      <div id="subtext">be honest habibti.</div>
+      <div class="divider"></div>
+      <div id="btn-row">
+        <button id="btn-no" onclick="pressNo()">no</button>
+        <button id="btn-yes" onclick="pressYes()">yes</button>
+      </div>
+      <div id="attempts-bar"></div>
+    </div>
+  </div>
+
+  <div id="yes-screen">
+    <div class="yes-card">
+
+      <div class="gif-wrap">
+        <div class="tenor-gif-embed" data-postid="10674288337814969177" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+          <a href="https://tenor.com/view/happy-cat-happy-happy-cat-happy-happy-happy-cat-happy-happy-happy-cat-meme-gif-10674288337814969177">Happy Cat</a>
+        </div>
+        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+      </div>
+
+      <h2>knew it, Azza. 🫶</h2>
+      <p class="note">took you <span>way</span> too long habibti</p>
+
+      <div class="counter-box">
+        <p class="counter-label">nhebek <span>barcha barcha barcha</span>...</p>
+        <div id="nhebek-count">0</div>
+        <p class="counter-sub">times. and counting. forever.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const noResponses = [
+    { sub: "azza. habibti. come on.",           q: "do you love me?" },
+    { sub: "that's not what i asked.",           q: "do you love me?" },
+    { sub: "try again. i'll wait.",              q: "do you love me?" },
+    { sub: "azza i swear...",                    q: "DO YOU LOVE ME?" },
+    { sub: "wrong answer. again.",               q: "DO YOU LOVE ME?" },
+    { sub: "i have all day.",                    q: "DO YOU LOVE ME?" },
+    { sub: "okay i'm calling.",                  q: "DO YOU LOVE ME???" },
+    { sub: "i will show up. don't test me.",     q: "DO YOU LOVE ME???" },
+    { sub: "💀 azza. AZZA.",                     q: "DO YOU LOVE ME???" },
+    { sub: "last chance. you know the answer.",  q: "DO. YOU. LOVE. ME." },
+  ];
+
+  let attempts = 0;
+  const btnYes = document.getElementById('btn-yes');
+  const btnNo  = document.getElementById('btn-no');
+
+  // Yes grows each time No is pressed
+  const yesSizes  = [1, 1.3, 1.7, 2.1, 2.6, 3.1, 3.7, 4.2, 4.8, 5.4];
+  const yesPadH   = [12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
+  const yesPadV   = [28, 32, 36, 42, 48, 54, 60, 66, 72, 80];
+
+  function pressNo() {
+    const r = noResponses[Math.min(attempts, noResponses.length - 1)];
+    document.getElementById('question').textContent = r.q;
+
+    const sub = document.getElementById('subtext');
+    sub.textContent = r.sub;
+    sub.classList.toggle('spicy', attempts >= 3);
+
+    // Grow yes button
+    const idx = Math.min(attempts, yesSizes.length - 1);
+    btnYes.style.fontSize = yesSizes[idx] + 'rem';
+    btnYes.style.padding  = yesPadH[idx] + 'px ' + yesPadV[idx] + 'px';
+
+    attempts++;
+
+    const bar = document.getElementById('attempts-bar');
+    if (attempts > 1) {
+      bar.textContent = `attempts: ${attempts}. only correct answer: yes.`;
+      bar.classList.toggle('loud', attempts >= 5);
+    }
+
+    // No button starts cracking, then disappears
+    if (attempts >= 5) btnNo.classList.add('cracking');
+    if (attempts >= 8) btnNo.classList.add('broken');
+  }
+
+  function pressYes() {
+    document.getElementById('q-screen').style.display = 'none';
+    document.getElementById('yes-screen').style.display = 'flex';
+    startCounter();
+  }
+
+  function startCounter() {
+    const el = document.getElementById('nhebek-count');
+    const start = Date.now();
+    const startTime = performance.now();
+
+    function tick() {
+      const elapsed = performance.now() - startTime;
+      const value = start + elapsed * 1000;
+      el.textContent = Math.floor(value).toLocaleString('en-US');
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+</script>
+</body>
+</html>
